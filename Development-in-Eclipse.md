@@ -1,7 +1,6 @@
 This page is a Getting Started Guide for development of MLCP and Hadoop Connector with Eclipse.
 
 - [Import into Eclipse](#import-into-eclipse)
-- [Debug MLCP](#debug-mlcp)
 - [Useful Plugins](#useful-plugins)
 - [FAQ](#faq)
 
@@ -18,24 +17,6 @@ $ git remote add upstream git://github.com/marklogic/marklogic-contentpump.git
 5\. Right click *marklogic-contentpump* project (parent project of MLCP and Hadoop Connector) -> Run As -> Maven Build  
 6\. Type "package" in **Goals**, and select **Skip Tests**. Then click **Run**  
 7. After it's successfull built, the MLCP dependency issue should be resolved. If not, close the MLCP project and reopen will help.
-
-## Debug MLCP
-
-You can always use the regular and recommended way, which is invoking mlcp.sh (or mlcp.bat on Windows), to run MLCP (and verify your changes). However, if you really want to use Eclipse to debug MLCP, these are some useful tips. 
-
-### Configure logging
-
-1\. Unzip the MLCP bin zip in the *deliverable* directory of MLCP after you have successfully built MLCP.  
-2\. Right click [imported MLCP project]((#import-into-eclipse)) in Eclipse Package Explorer -> Build Path -> Configure Build Path  
-3\. Select "Libraries" tab -> Click "Add External Class Folder" on the right -> Choose the "conf" directory under the unzipped folder  
-4\. Click "Ok"
-
-### Run MLCP Command
-
-1\. In package Explorer, navigate to src/main/java -> com.marklogic.contentpump -> ContentPump.java  
-2\. Right Click ContentPump.java -> Run As -> Java Application
-
-MLCP can only be debugged in local mode (because running distributed mode means running in a different JVM on another machine)
 
 ## Useful Plugins
 - Git Integration - [Git in Eclipse](https://eclipse.github.io/)
