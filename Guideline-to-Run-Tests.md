@@ -1,4 +1,4 @@
-This is a guideline that helps you to run tests in MLCP and Hadoop Connector. This article also includes the requirement to verify your contributions to submit a pull request.
+This is a guideline that helps you to run tests in MLCP. This article also includes the requirement to verify your contributions to submit a pull request.
 
 - [Test Environment](#test-environment)
 - [How to Run](#how-to-run)
@@ -14,43 +14,41 @@ MLCP tests require a running MarkLogic Server instance. By default, MLCP runs te
 - Documents database is available
 - Documents database uses "Modules" database as module database
 - Port 8000 is available
-- Username/password admin/admin will be used to run tests
+- Username/password `admin/admin` will be used to run tests
 
 You can customize some of these settings with [Configurable Test Parameters](#configurable-test-parameters).
 
-MLCP tests will make following setups:
+MLCP tests will make the following setups:
 
 - Enable triple index on Documents database
 - Enable collection lexicon on Documents database
 - Create range element indexes on Documents database
 - Create temporal axes on Documents database
 - Create temporal collections on Documents database
-- Create CopyDst database and CopyDstForest forest if not exist. If the user specified a custom CopyDst database name, MLCP will also check the existance of the database and create it if necessary.
+- Create CopyDst database and CopyDstForest forest if not exist. If the user-specified a custom CopyDst database name, MLCP will also check the existence of the database and create it if necessary.
 
-If a custom test database has been specified, above setups on Documents database will be applied to the specified one. MLCP won't clean up these setups after tests are finished.
-
-Hadoop Connector tests don't require a running MarkLogic Server instance.
+If a custom test database has been specified, the above setups on Documents database will be applied to the specified one. MLCP won't clean up these setups after tests are finished.
 
 ## How to Run
 
-To run tests in both MLCP and Hadoop Connector, from marklogic-contentpump root directory, run command
+To run tests in both MLCP, from `marklogic-contentpump/` root directory, run command
 
 ```bash
 $ mvn test
 ```
 
-Alternatively, you can only run tests of MLCP or Hadoop Connector by running above command from the root directory of mlcp or mapreduce. Things to note:
+Things to note:
 
-- Maven builds the product before "test" phase and building MLCP requires Hadoop Connector being successfully built first.
+- Maven builds the product before "test" phase.
 - To run MLCP [distributed test](#mlcp-tests-local-vs-distributed), please run MLCP build command first then above command because MLCP uses built binary jar to run distributed job.
 
 ## MLCP Tests: Local vs Distributed
 
-MLCP can run in local mode or distributed mode. Running distributed mode requires a Hadoop cluster. Please refer to [this page](http://docs.marklogic.com/guide/mlcp/intro#id_62374) for more information about MLCP running in different modes. 
+MLCP can run in local mode or distributed mode (**deprecated**). Running distributed mode requires a Hadoop cluster. Please refer to [this page](http://docs.marklogic.com/guide/mlcp/intro#id_62374) for more information about MLCP running in different modes. 
 
-MLCP tests will run in the default mode, which is decided by your environment. Basically, if you have environment variable HADOOP_CONF_DIR set, MLCP (and tests) will run in distributed mode by default. Otherwise, MLCP (and tests) will run in local mode by default (Read [more](http://docs.marklogic.com/guide/mlcp/import#id_69447) about MLCP running mode). 
+MLCP tests will run in the default mode, which is decided by your environment. Basically, if you have an environment variable HADOOP_CONF_DIR set, MLCP (and tests) will run in distributed mode by default. Otherwise, MLCP (and tests) will run in local mode by default (Read [more](http://docs.marklogic.com/guide/mlcp/import#id_69447) about MLCP running mode). 
 
-MLCP contains local tests and distributed tests. Distributed tests are designed to test the functionality of MLCP working with a Hadoop cluster. By default only local tests will be invoked. To also run distributed test, append to the running command "-Ddistributed=true". See [Configurable Test Parameters](#configurable-test-parameters) section for the usage of additional parameters. Other than Hadoop environment, some other requirements for MLCP distributed tests:
+MLCP contains local tests and distributed tests. Distributed tests are designed to test the functionality of MLCP working with a Hadoop cluster. By default, only local tests will be invoked. To also run distributed test, append to the running command "-Ddistributed=true". See [Configurable Test Parameters](#configurable-test-parameters) section for the usage of additional parameters. Other than Hadoop environment, some other requirements for MLCP distributed tests:
 - HDFS is installed and running - Some tests use HDFS as the file system of export destination
 - MLCP is running on a node of Hadoop Cluster - Test resources are in MLCP directory on local file system which will be used by distributed tests (Read [more](http://pubs.marklogic.com:8011/9.0/guide/mlcp/import#id_28664) about this).
 
