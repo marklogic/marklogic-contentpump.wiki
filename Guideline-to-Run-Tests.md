@@ -42,9 +42,9 @@ Things to note:
 - Maven builds the product before "test" phase.
 - To run MLCP [distributed test](#mlcp-tests-local-vs-distributed), please run MLCP build command first then above command because MLCP uses built binary jar to run distributed job.
 
-## MLCP Tests: Local vs Distributed
+## MLCP Tests: Local vs Distributed (deprecated)
 
-MLCP can run in local mode or distributed mode (**deprecated**). Running distributed mode requires a Hadoop cluster. Please refer to [this page](http://docs.marklogic.com/guide/mlcp/intro#id_62374) for more information about MLCP running in different modes. 
+MLCP can run in local mode or distributed mode. Running distributed mode requires a Hadoop cluster. Please refer to [this page](http://docs.marklogic.com/guide/mlcp/intro#id_62374) for more information about MLCP running in different modes. 
 
 MLCP tests will run in the default mode, which is decided by your environment. Basically, if you have an environment variable HADOOP_CONF_DIR set, MLCP (and tests) will run in distributed mode by default. Otherwise, MLCP (and tests) will run in local mode by default (Read [more](http://docs.marklogic.com/guide/mlcp/import#id_69447) about MLCP running mode). 
 
@@ -56,22 +56,20 @@ MLCP contains local tests and distributed tests. Distributed tests are designed 
 
 You can customize your test environment settings by specifying additional parameters to the test command. All below parameters are optional. Default values will be used if not specified.
 
-|Parameter|Type|Default|Usage Example|Applicable To|Description|
-|---|---|---|---|---|---|
-|test|string|Not used|-Dtest=TestImportDocs|MLCP, Hadoop Connector|Specify the test to run. Read more from [Maven Surefile Plugin](http://maven.apache.org/surefire/maven-surefire-plugin/examples/single-test.html)|
-|testDb|string|Documents|-DtestDb=Documents|MLCP|The database that tests will use|
-|testPort|string|8000|-DtestPort=8000|MLCP|The port that tests will use to talk to MarkLogic Server|
-|skipTests|boolean|false|-DskipTests=false|MLCP, Hadoop Connector|Whether tests should be skipped|
-|testCopyDst|string|CopyDst|-DtestCopyDst=CopyDst|MLCP|The database that tests for COPY command will copy to|
-|testOutputPath|string|/tmp/mlcpout|-DtestOutputPath=/tmp/mlcpout|MLCP|The directory path to save tests output|
-|distributed|boolean|false|-Ddistributed=true|MLCP|Distributed tests will also be run|
+|Parameter|Type|Default|Usage Example|Description|
+|---|---|---|---|---|
+|test|string|Not used|-Dtest=TestImportDocs|Specify the test to run. Read more from [Maven Surefile Plugin](http://maven.apache.org/surefire/maven-surefire-plugin/examples/single-test.html)|
+|testDb|string|Documents|-DtestDb=Documents|The database that tests will use|
+|testPort|string|8000|-DtestPort=8000|The port that tests will use to talk to MarkLogic Server|
+|skipTests|boolean|false|-DskipTests=false|Whether tests should be skipped|
+|testCopyDst|string|CopyDst|-DtestCopyDst=CopyDst|The database that tests for COPY command will copy to|
+|testOutputPath|string|/tmp/mlcpout|-DtestOutputPath=/tmp/mlcpout|The directory path to save tests output|
+|distributed|boolean|false|-Ddistributed=true|Distributed tests will also be run|
 
 ## Verify Your Changes
 
-If you made changes to MLCP, you should verify that your change doesn't introduce any issue by running and passing MLCP unit tests.
+If you make changes to MLCP, you should verify that your change doesn't introduce any issue by running and passing MLCP unit tests.
 
-If you made changes to Hadoop Connector, you should verify that you change doesn't introduce any issue by running and passing **BOTH** Hadoop Connector tests and MLCP tests.
-
-**CURRENTLY**, the bottom line for the project maintainers to take a pull request of your contributions to MLCP or Hadoop Connector is to pass all Hadoop Connector tests and MLCP **LOCAL** tests. Pull requrests with failing tests won't be accepted. The unit tests included in MLCP and Hadoop Connector are only a minimum set of all the tests we have for the products. They are only designed for sanity check.
+**CURRENTLY**, the bottom line for the project maintainers to take a pull request of your contributions to MLCP is to pass all MLCP **LOCAL** tests. Pull requrests with failing tests won't be accepted. The unit tests included in MLCP are only a minimum set of all the tests we have for the products. They are only designed for sanity check.
 
 More contribution policies are under discussion.
