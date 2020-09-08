@@ -31,7 +31,7 @@ If a custom test database has been specified, the above setups on Documents data
 
 ## How to Run
 
-To run tests in both MLCP, from `marklogic-contentpump/` root directory, run command
+To run tests in MLCP, from `marklogic-contentpump/` root directory, run command
 
 ```bash
 $ mvn test
@@ -40,21 +40,10 @@ $ mvn test
 Things to note:
 
 - Maven builds the product before "test" phase.
-- To run MLCP [distributed test](#mlcp-tests-local-vs-distributed), please run MLCP build command first then above command because MLCP uses built binary jar to run distributed job.
-
-## MLCP Tests: Local vs Distributed (deprecated)
-
-MLCP can run in local mode or distributed mode. Running distributed mode requires a Hadoop cluster. Please refer to [this page](http://docs.marklogic.com/guide/mlcp/intro#id_62374) for more information about MLCP running in different modes. 
-
-MLCP tests will run in the default mode, which is decided by your environment. Basically, if you have an environment variable HADOOP_CONF_DIR set, MLCP (and tests) will run in distributed mode by default. Otherwise, MLCP (and tests) will run in local mode by default (Read [more](http://docs.marklogic.com/guide/mlcp/import#id_69447) about MLCP running mode). 
-
-MLCP contains local tests and distributed tests. Distributed tests are designed to test the functionality of MLCP working with a Hadoop cluster. By default, only local tests will be invoked. To also run distributed test, append to the running command "-Ddistributed=true". See [Configurable Test Parameters](#configurable-test-parameters) section for the usage of additional parameters. Other than Hadoop environment, some other requirements for MLCP distributed tests:
-- HDFS is installed and running - Some tests use HDFS as the file system of export destination
-- MLCP is running on a node of Hadoop Cluster - Test resources are in MLCP directory on local file system which will be used by distributed tests (Read [more](http://pubs.marklogic.com:8011/9.0/guide/mlcp/import#id_28664) about this).
 
 ## Configurable Test Parameters
 
-You can customize your test environment settings by specifying additional parameters to the test command. All below parameters are optional. Default values will be used if not specified.
+You can customize your test environment settings by specifying additional parameters to the test command. All the below parameters are optional. Default values will be used if not specified.
 
 |Parameter|Type|Default|Usage Example|Description|
 |---|---|---|---|---|
@@ -64,12 +53,11 @@ You can customize your test environment settings by specifying additional parame
 |skipTests|boolean|false|-DskipTests=false|Whether tests should be skipped|
 |testCopyDst|string|CopyDst|-DtestCopyDst=CopyDst|The database that tests for COPY command will copy to|
 |testOutputPath|string|/tmp/mlcpout|-DtestOutputPath=/tmp/mlcpout|The directory path to save tests output|
-|distributed|boolean|false|-Ddistributed=true|Distributed tests will also be run|
 
 ## Verify Your Changes
 
-If you make changes to MLCP, you should verify that your change doesn't introduce any issue by running and passing MLCP unit tests.
+If you make changes to MLCP, you should verify that your change doesn't introduce any issues by running and passing MLCP unit tests.
 
-**CURRENTLY**, the bottom line for the project maintainers to take a pull request of your contributions to MLCP is to pass all MLCP **LOCAL** tests. Pull requrests with failing tests won't be accepted. The unit tests included in MLCP are only a minimum set of all the tests we have for the products. They are only designed for sanity check.
+**CURRENTLY**, the bottom line for the project maintainers to take a pull request of your contributions to MLCP is to pass all MLCP tests. Pull requests with failing tests won't be accepted. The unit tests included in MLCP are only a minimum set of all the tests we have for the products. They are only designed for a sanity check.
 
 More contribution policies are under discussion.
