@@ -2,7 +2,6 @@ This is a guideline that helps you to run tests in MLCP. This article also inclu
 
 - [Test Environment](#test-environment)
 - [How to Run](#how-to-run)
-- [MLCP Tests: Local vs Distributed](#mlcp-tests-local-vs-distributed)
 - [Configurable Test Parameters](#configurable-test-parameters)
 - [Verify Your Changes](#verify-your-changes)
 
