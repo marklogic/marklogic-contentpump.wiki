@@ -9,24 +9,24 @@ This is a guideline that helps you to run tests in MLCP. This article also inclu
 
 MLCP tests require a running MarkLogic Server instance. By default, MLCP runs tests under these MarkLogic configurations:
 
-- MarkLogic Server with same version of MLCP runs on localhost
-- Documents database is available
-- Documents database uses "Modules" database as module database
-- Port 8000 is available
-- Username/password `admin/admin` will be used to run tests
+- MarkLogic Server with the same version of MLCP runs on localhost.
+- <code>mlcp-unittest-db</code> database will be created.
+- <code>mlcp-unittest-db</code> database uses <code>Modules</code> database as the module database.
+- An XDBC server <code>mlcp-unittest-dbAppServer</code> will be created with port 5276.
+- Username/password `admin/admin` will be used to run tests.
 
 You can customize some of these settings with [Configurable Test Parameters](#configurable-test-parameters).
 
 MLCP tests will make the following setups:
 
-- Enable triple index on Documents database
-- Enable collection lexicon on Documents database
-- Create range element indexes on Documents database
-- Create temporal axes on Documents database
-- Create temporal collections on Documents database
-- Create CopyDst database and CopyDstForest forest if not exist. If the user-specified a custom CopyDst database name, MLCP will also check the existence of the database and create it if necessary.
+- Enable triple index on <code>mlcp-unittest-db</code> database.
+- Enable collection lexicon on <code>mlcp-unittest-db</code> database.
+- Create range element indexes on <code>mlcp-unittest-db</code> database.
+- Create temporal axes on <code>mlcp-unittest-db</code> database.
+- Create temporal collections on <code>mlcp-unittest-db</code> database.
+- Create <code>mlcp-unittest-copy-db</code> database with port 6276 by default for MLCP COPY unit tests. If the user specifies a custom CopyDst database name, MLCP will also check the existence of the database and create it if necessary.
 
-If a custom test database has been specified, the above setups on Documents database will be applied to the specified one. MLCP won't clean up these setups after tests are finished.
+If a customized test database has been specified, the above setups on the default database will be applied. MLCP won't clean up these setups after the unit tests are finished.
 
 ## How to Run
 
