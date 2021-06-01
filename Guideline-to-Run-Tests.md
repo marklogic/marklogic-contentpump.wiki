@@ -47,10 +47,11 @@ You can customize your test environment settings by specifying additional parame
 |Parameter|Type|Default|Usage Example|Description|
 |---|---|---|---|---|
 |test|string|Not used|-Dtest=TestImportDocs|Specify the test to run. Read more from [Maven Surefile Plugin](http://maven.apache.org/surefire/maven-surefire-plugin/examples/single-test.html)|
+|skipTests|boolean|false|-DskipTests=false|Whether tests should be skipped|
 |testDb|string|mlcp-unittest-db|-DtestDb=Documents|The database that tests will use|
 |testDbPort|string|5276|-DtestDbPort=5276|The port that tests will use to talk to MarkLogic Server|
-|skipTests|boolean|false|-DskipTests=false|Whether tests should be skipped|
 |copyDb|string|mlcp-unittest-copy-db|-DtestCopyDst=mlcp-unittest-copy-db|The database that tests for COPY command will copy to|
+|copyDbPort|string|6276|-DcopyDbPort=6276|The port that tests for COPY will use to talk to MarkLogic Server|
 |testOutputPath|string|/tmp/mlcpout|-DtestOutputPath=/tmp/mlcpout|The directory path to save tests output|
 
 ## Verify Your Changes
