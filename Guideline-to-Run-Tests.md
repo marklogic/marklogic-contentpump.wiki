@@ -63,7 +63,18 @@ If you make changes to MLCP, you should verify that your change doesn't introduc
 More contribution policies are under discussion.
 
 ## Troubleshooting
-You can enable debug level log messages to see detailed debugging information about what mlcp is doing. To enable debug logging:
+You can enable debug level log messages to see detailed debugging information about what mlcp is doing. 
+
+For mlcp 9 versions below **9.0.13.7** and mlcp 10 versions below **10.0.8.2**, to enable debug logging:
+1. Edit the file `marklogic-contentpump/conf/log4j.properties`. 
+2. In `log4j.properties`, set the properties `log4j.logger.com.marklogic.mapreduce` and `log4j.logger.com.marklogic.contentpump` to `DEBUG`. For example, include the following:
+```
+log4j.logger.com.marklogic.mapreduce=DEBUG
+log4j.logger.com.marklogic.contentpump=DEBUG
+```
+You may find these property settings are already at the end of `log4j.properties`, but commented out. Remove the leading `#` to enable them.
+
+In **9.0.13.7** and **10.0.8.2**, we migrated log4j to log4j2 due to security vulnerabilities. For mlcp 9 versions **9.0.13.7** and after, and 10 versions **10.0.8.2** and after:
 1. Edit the file `marklogic-contentpump/conf/log4j2.xml`. 
 2. In `log4j2.xml`, set the level to `DEBUG` for logger `com.marklogic.mapreduce` and `com.marklogic.contentpump`. For example, include the following:
 ```
@@ -74,4 +85,4 @@ You can enable debug level log messages to see detailed debugging information ab
  <AppenderRef ref="Console"/>
 </Logger>
 ```
-You may find these property settings are already in log4j2.xml, but commented out. Remove the leading `<!--` and `-->` to enable them.
+You may find these property settings are already in `log4j2.xml`, but commented out. Remove the leading `<!--` and `-->` to enable them.
