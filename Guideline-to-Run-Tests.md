@@ -61,3 +61,17 @@ If you make changes to MLCP, you should verify that your change doesn't introduc
 **CURRENTLY**, the bottom line for the project maintainers to take a pull request of your contributions to MLCP is to pass all MLCP tests. Pull requests with failing tests won't be accepted. The unit tests included in MLCP are only a minimum set of all the tests we have for the products. They are only designed for a sanity check.
 
 More contribution policies are under discussion.
+
+## Troubleshooting
+You can enable debug level log messages to see detailed debugging information about what mlcp is doing. To enable debug logging:
+1. Edit the file `marklogic-contentpump/conf/log4j2.xml`. 
+2. In `log4j2.xml`, set the level to `DEBUG` for logger `com.marklogic.mapreduce` and `com.marklogic.contentpump`. For example, include the following:
+```
+<Logger name="com.marklogic.mapreduce" level="DEBUG" additivity="false">
+ <AppenderRef ref="Console"/>
+</Logger>
+<Logger name="com.marklogic.contentpump" level="DEBUG" additivity="false">
+ <AppenderRef ref="Console"/>
+</Logger>
+```
+You may find these property settings are already in log4j2.xml, but commented out. Remove the leading `<!--` and `-->` to enable them.
